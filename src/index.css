@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ==========================
+   THEME VARIABLES
+   ========================== */
+:root {
+  --bg-main: #FDFDFC;
+  --bg-card: #FFFFFF;
+  --text-primary: #1a1a1a;
+  --text-secondary: rgba(26, 26, 26, 0.7);
+  --border-color: #000000;
+  --ring-color: rgba(0, 0, 0, 0.1);
+  --parallax-x: 0px;
+  --parallax-y: 0px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-main: #111111;
+    --bg-card: #1a1a1a;
+    --text-primary: #FDFDFC;
+    --text-secondary: rgba(253, 253, 252, 0.7);
+    --border-color: #FDFDFC;
+    --ring-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ==========================
+   FULL HEIGHT PAGE BASE
+   ========================== */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply overflow-x-hidden;
+  background: var(--bg-main);
+  color: #1a1a1a;
+  position: relative;
+}
+
+
+/* ==========================
+   CUSTOM KEYFRAMES
+   ========================== */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+}
+
+@keyframes float-reverse {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(14px) rotate(-2deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.25;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(3deg);
+  }
+
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* ==========================
+   UTILITY CLASSES
+   ========================== */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+/* Social icon glow on hover */
+.icon-glow {
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.icon-glow:hover {
+  filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.4));
+}
+
+/* Headline text styling */
+.wojak-title {
+  font-family: 'Bangers', 'Impact', sans-serif;
+  letter-spacing: 0.04em;
+  text-shadow:
+    3px 3px 0 rgba(0, 0, 0, 0.1),
+    -1px -1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Copy CA button */
+.copy-ca-btn {
+  border: 2px solid #1a1a1a;
+  transition: all 0.2s ease;
+}
+
+.copy-ca-btn:hover {
+  background: #1a1a1a;
+  color: #f0ede8;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 3px;
+}
